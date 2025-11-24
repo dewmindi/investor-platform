@@ -14,30 +14,36 @@ export default function AdminLoginPage() {
   const [error, setError] = useState("");
   const router = useRouter();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
+ const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  setError("");
 
-    try {
-      const res = await fetch("/api/admin/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
+  try {
+    const res = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
 
-      const data = await res.json();
+    const data = await res.json();
 
-      if (!res.ok) {
-        setError(data.msg || "Login failed");
-        return;
-      }
-
-      localStorage.setItem("adminToken", data.token);
-      router.push("/admin/dashboard");
-    } catch (err) {
-      setError("Something went wrong. Try again.");
+    if (!res.ok) {
+      setError(data.msg || "Login failed");
+      return;
     }
-  };
+
+    // Save token
+    localStorage.setItem("adminToken", data.token);
+
+    // Save admin object for dashboard check
+    localStorage.setItem("admin", JSON.stringify({ email }));
+
+    router.push("/admin/dashboard");
+  } catch (err) {
+    setError("Something went wrong. Try again.");
+  }
+};
+
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center px-4">

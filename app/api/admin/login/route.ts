@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-const ADMIN_EMAIL = "admin@system.com";       
-const ADMIN_PASSWORD = "Admin123";           // Change to your preferred password
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 export async function POST(req: Request) {
   try {
